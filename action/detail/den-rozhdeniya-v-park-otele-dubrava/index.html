@@ -10,6 +10,7 @@
   <script>document.documentElement.classList.add("menu-js")</script>
   <link rel="stylesheet" href="../../f/stay.css">
   <link rel="stylesheet" href="../../f/site-menu.css">
+  <link rel="stylesheet" href="../../f/assets/winter-hero.css">
   <link rel="stylesheet" href="../../f/action-v1.css">
   <script src="../../f/site-menu.js" onerror="document.documentElement.classList.remove('menu-js')" defer></script>
   <script src="../../f/action-v1.js" defer></script>
@@ -21,16 +22,19 @@
   <nav class="top-nav" id="site-navigation" aria-label="Главное меню"><a href="https://www.dubrava-samara.ru/">Главная</a><a href="https://www.dubrava-samara.ru/nomera">Номера и коттеджи</a><a href="https://www.dubrava-samara.ru/restaurant/">Ресторан</a><a href="https://www.dubrava-samara.ru/bathhouse/">Баня и хамам</a><a href="https://www.dubrava-samara.ru/wedding/">Свадьбы</a><a href="https://www.dubrava-samara.ru/certificate/">Подарочные сертификаты</a><a href="../../" aria-current="true">Афиша и акции</a><a href="https://www.dubrava-samara.ru/#contact">Контакты</a></nav>
   <span class="bath-contact-phones phone"><a class="phone" href="tel:+78469799595">8 (846) 979-95-95<small>Многоканальный</small></a><a class="phone" href="tel:+79270176072">8 (927) 017-60-72<small>Администратор</small></a></span>
 </header>
-<main class="action-main">
+<main class="action-main panorama">
 <nav class="crumbs wrap" aria-label="Путь к странице"><a href="https://www.dubrava-samara.ru/">Главная</a> / <a href="../../">Афиша и акции</a> / <span aria-current="page">День рождения</span></nav>
-<section class="wrap action-hero" aria-labelledby="hero-title">
-  <div class="action-hero-copy">
-    <h1 id="hero-title">День рождения в&nbsp;«Дубраве»&nbsp;в&nbsp;Самаре</h1>
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero-media">
+    <source media="(max-width: 600px)" type="image/webp" srcset="/assets/action-v1/birthday-hero-800.webp?v=a7b0cc365b29" width="800" height="800">
+    <img class="hero-photo" src="../../f/assets/action-v1/birthday-hero-1600.webp" srcset="/assets/action-v1/birthday-hero-1600.webp?v=ebcc7dbbaa0f 1600w, /assets/action-v1/birthday-hero-2400.webp?v=cf47da46eac2 2400w" sizes="calc(100vw - 56px)" width="1600" height="666" alt="Небольшой торт с горящими свечами, подарок с лентой и бокалы на деревянном столе" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-copy">
+    <h1 id="hero-title">День рождения в&nbsp;«Дубраве» в&nbsp;Самаре</h1>
     <p class="action-period">Круглый год</p>
     <p>Для именинника действуют скидки на проживание, ресторан и русскую баню.</p>
     <div class="action-buttons"><a class="action-primary кнопка--главная" href="#request">Оставить заявку</a></div>
   </div>
-  <div class="action-hero-photo"><img src="../../f/assets/action-v1/birthday-hero.webp" width="1200" height="900" alt="Номер «Комфорт» в гостинице «Дубрава»" fetchpriority="high" decoding="async"></div>
 </section>
 <section class="action-section" aria-labelledby="discount-title">
   <div class="wrap">
@@ -80,7 +84,7 @@
         <li><a href="https://www.dubrava-samara.ru/certificate/">Подарочные сертификаты</a>. Посмотрите подарочные сертификаты «Дубравы».</li>
       </ul>
     </div>
-    <img src="../../f/assets/action-v1/restaurant.webp" width="1600" height="897" alt="Праздничный стол в основном зале ресторана" loading="lazy" decoding="async">
+    <img src="../../f/assets/action-v1/restaurant.webp" width="1320" height="740" alt="Праздничный стол в основном зале ресторана" loading="lazy" decoding="async">
   </div>
 </section>
 <section id="request" class="action-section action-book" aria-labelledby="booking-title">

@@ -10,6 +10,7 @@
   <script>document.documentElement.classList.add("menu-js")</script>
   <link rel="stylesheet" href="f/stay.css">
   <link rel="stylesheet" href="f/site-menu.css">
+  <link rel="stylesheet" href="f/assets/winter-hero.css">
   <link rel="stylesheet" href="f/action-v1.css">
   <script src="f/site-menu.js" onerror="document.documentElement.classList.remove('menu-js')" defer></script>
   <script src="f/action-v1.js" defer></script>
@@ -21,15 +22,18 @@
   <nav class="top-nav" id="site-navigation" aria-label="Главное меню"><a href="https://www.dubrava-samara.ru/">Главная</a><a href="https://www.dubrava-samara.ru/nomera">Номера и коттеджи</a><a href="https://www.dubrava-samara.ru/restaurant/">Ресторан</a><a href="https://www.dubrava-samara.ru/bathhouse/">Баня и хамам</a><a href="https://www.dubrava-samara.ru/wedding/">Свадьбы</a><a href="https://www.dubrava-samara.ru/certificate/">Подарочные сертификаты</a><a href="./" aria-current="page">Афиша и акции</a><a href="https://www.dubrava-samara.ru/#contact">Контакты</a></nav>
   <span class="bath-contact-phones phone"><a class="phone" href="tel:+78469799595">8 (846) 979-95-95<small>Многоканальный</small></a><a class="phone" href="tel:+79270176072">8 (927) 017-60-72<small>Администратор</small></a></span>
 </header>
-<main class="action-main">
+<main class="action-main panorama">
 <nav class="crumbs wrap" aria-label="Путь к странице"><a href="https://www.dubrava-samara.ru/">Главная</a> / <span aria-current="page">Афиша и акции</span></nav>
-<section class="wrap action-hero" aria-labelledby="hero-title">
-  <div class="action-hero-copy">
-    <h1 id="hero-title">Афиша и&nbsp;акции <span style="white-space:nowrap">парк-отеля</span> «Дубрава»&nbsp;в&nbsp;Самаре</h1>
+<section class="hero" aria-labelledby="hero-title">
+  <picture class="hero-media">
+    <source media="(max-width: 600px)" type="image/webp" srcset="/assets/action-v1/action-hero-800.webp?v=5797ce4b3188" width="800" height="800">
+    <img class="hero-photo" src="f/assets/action-v1/action-hero-1600.webp" srcset="/assets/action-v1/action-hero-1600.webp?v=9e0c91f879ca 1600w, /assets/action-v1/action-hero-2400.webp?v=b2020419c057 2400w" sizes="calc(100vw - 56px)" width="1600" height="666" alt="Вечерняя сервировка с бокалами и свечой на белой скатерти" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-copy">
+    <h1 id="hero-title">Афиша и&nbsp;акции <span style="white-space:nowrap">парк-отеля</span> «Дубрава» в&nbsp;Самаре</h1>
     <p>Выберите, на какой вечер приехать или на каких условиях остановиться у нас.</p>
     <div class="action-buttons"><a class="action-primary кнопка--главная" href="#afisha">Смотреть афишу</a><a class="action-secondary" href="#offers">Смотреть акции</a></div>
   </div>
-  <div class="action-hero-photo"><img src="f/assets/action-v1/action-hero.webp" width="1200" height="900" alt="Зимний парк и здание «Дубравы» среди деревьев" fetchpriority="high" decoding="async"></div>
 </section>
 <section id="closest" class="action-section" aria-labelledby="closest-title">
   <div class="wrap">

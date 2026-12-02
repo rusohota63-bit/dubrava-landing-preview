@@ -17,13 +17,36 @@
 .action-main h3 { font-size: clamp(1.25rem, 2vw, 1.8rem); }
 .action-main img { display: block; width: 100%; height: auto; }
 .action-main p { margin: .75rem 0; }
-.action-hero { display: grid; grid-template-columns: 1fr 1.06fr; align-items: stretch; background: var(--action-panel); border-radius: 16px; overflow: hidden; }
-.action-hero-copy { align-self: center; min-width: 0; padding: clamp(24px, 4vw, 62px); container-type: inline-size; }
-.action-hero-copy h1 { font-size: min(clamp(2.25rem, 4.15vw, 4.25rem), 9.5cqi); }
-.action-hero-copy > p { font-size: clamp(1rem, 1.45vw, 1.2rem); }
-.action-hero-copy .action-period { margin-top: 16px; font-size: 1rem; }
-.action-hero-photo { min-width: 0; min-height: 0; }
-.action-hero .action-hero-photo img { height: 100%; max-height: 570px; min-height: 410px; object-fit: cover; }
+/* Геометрия и градиент .panorama из style.css главной. Остальные стили главной не подключаем. */
+.action-main.panorama .hero {
+  margin: 0 28px; position: relative; min-height: 620px; max-height: 760px;
+  height: calc(100svh - 190px); border-radius: 18px; overflow: hidden;
+  background: var(--action-panel);
+}
+.action-main.panorama .hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--action-paper) 0%, #fbfaf5ed 20%, #fbfaf599 42%, transparent 62%);
+}
+.action-main.panorama .hero-copy {
+  position: relative; z-index: 1; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center; width: 51%; height: 100%;
+  padding: 45px 0 45px 5.2%; container-type: inline-size;
+}
+.action-main.panorama .hero h1 { font-size: min(clamp(2.25rem, 4.15vw, 4.25rem), 10.5cqi); }
+.action-main.panorama .hero-copy > p { max-width: 40ch; font-size: clamp(1rem, 1.45vw, 1.2rem); }
+.action-main.panorama .hero-copy .action-period { margin-top: 16px; font-size: 1rem; }
+@media (min-width: 601px) {
+  .action-main.panorama .hero-media .hero-photo { object-position: 85% 55%; }
+}
+@media (max-width: 600px) {
+  .action-main.panorama .hero {
+    display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none;
+    margin: 0 14px; border-radius: 16px;
+  }
+  .action-main.panorama .hero::after { display: none; }
+  .action-main.panorama .hero-copy { order: 1; width: auto; height: auto; padding: 25px 21px 28px; }
+  .action-main.panorama .hero h1 { font-size: clamp(1.5rem, 10.5cqi, 2.5rem); line-height: 1.07; }
+}
 .action-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: 22px; }
 .action-primary, .action-secondary, .action-sticky-call {
   display: inline-flex; align-items: center; justify-content: center;
@@ -122,9 +145,7 @@
 @media (max-width: 710px) {
   .action-document body { padding-bottom: var(--action-sticky-height); }
   .action-document .analytics-consent { bottom: var(--action-sticky-height); max-height: calc(100dvh - var(--action-sticky-height)); }
-  .action-hero, .action-split, .action-stays { grid-template-columns: minmax(0, 1fr); }
-  .action-hero .action-hero-photo img { min-height: 0; height: clamp(190px, 57vw, 320px); }
-  .action-hero-copy { padding: 24px 18px; }
+  .action-split, .action-stays { grid-template-columns: minmax(0, 1fr); }
   .action-sticky {
     position: fixed; z-index: 9; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px; align-items: start; box-sizing: border-box; min-height: var(--action-sticky-height);
