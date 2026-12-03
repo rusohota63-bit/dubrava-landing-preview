@@ -158,7 +158,7 @@
     <div class="action-list" data-action-list="events">
 <!-- карточки:афиша -->
 <article class="action-card action-card--event" data-slug="muzykalnyy-kviz-2027-01-06" data-start="2026-12-03" data-event-date="2027-01-06" data-end="2027-01-06" data-event-rank="1">
-  <img src="f/assets/action-v1/kviz-card-720.webp" width="720" height="720" alt="Стол в ресторане с бланками для ответов, карандашом, звонком и мандаринами, на фоне огни ёлки" loading="lazy" decoding="async">
+  <img src="f/assets/action-v1/kviz-card-720.webp" width="720" height="720" alt="Стас Новиков с микрофоном и команда гостей радуются и хлопают на сцене" loading="lazy" decoding="async">
   <div class="action-card-copy">
     <p class="action-period"><time datetime="2027-01-06">6 января</time></p>
     <h3>Квиз под ёлочку</h3>
@@ -217,7 +217,28 @@
       <p>Позвоните нам, если хотите уточнить стоимость или условия. Если уже выбрали дату или акцию, оставьте заявку.</p>
       <a class="action-secondary" href="tel:+78469799595">Позвонить в «Дубраву»</a>
     </div>
-    <p class="action-preview-form">Это копия для просмотра. Заявку можно отправить на сайте отеля.</p>
+    <div class="action-form">
+  <dialog id="request-dialog" open aria-labelledby="action-request-heading">
+    <!-- Служебные элементы общего request.js. -->
+    <button type="button" class="request-close" hidden>Закрыть</button>
+    <span id="request-title" hidden></span><span id="request-summary" hidden></span><span id="request-status" hidden></span>
+    <p class="action-preview-form">Это копия для просмотра: форма не отправляет заявки.</p>
+    <form id="request-form" action="#request" method="get" onsubmit="alert('Это копия для просмотра. На сайте отеля заявка уйдёт в отдел продаж.');return false">
+      <label class="action-field-wide">Тема заявки<select name="offer" id="request-offer"><option value="general">Новогодний экспресс 2027</option><option value="birthday">День рождения в «Дубраве»</option><option value="quiz">Квиз под ёлочку, 6 января</option></select></label>
+      <input type="hidden" name="request_id" value="">
+      <div class="action-trap" aria-hidden="true"><label>Компания<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <label>Ваше имя<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
+      
+      <label>Сколько гостей<input name="guests" type="number" min="1" max="999" inputmode="numeric" required></label>
+      <label class="action-field-wide">Комментарий<textarea name="comment" rows="3" maxlength="1500"></textarea></label>
+      <label class="action-consent action-field-wide"><input name="policy_read" type="checkbox" value="yes" required><span>Согласен на <a href="https://www.dubrava-samara.ru/privacy/" target="_blank" rel="noopener">обработку персональных данных</a> для ответа по заявке</span></label>
+      <div class="action-field-wide"><button class="action-primary" type="submit" disabled>Отправить заявку</button></div>
+      <p class="action-field-wide" id="action-request-status" role="status">Если форма недоступна, позвоните нам: 8 (846) 979-95-95.</p>
+      <noscript class="action-field-wide">Оставить заявку можно по телефону <a href="tel:+78469799595">8 (846) 979-95-95</a>.</noscript>
+    </form>
+  </dialog>
+</div>
   </div>
 </section>
 </main>

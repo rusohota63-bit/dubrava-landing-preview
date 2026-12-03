@@ -191,7 +191,29 @@
     </div>
     <div>
       <h3 id="action-request-heading">Оставить заявку на день рождения</h3>
-      <p class="action-preview-form">Это копия для просмотра. Заявку можно отправить на сайте отеля.</p>
+      <div class="action-form">
+  <dialog id="request-dialog" open aria-labelledby="action-request-heading">
+    <!-- Служебные элементы общего request.js. -->
+    <button type="button" class="request-close" hidden>Закрыть</button>
+    <span id="request-title" hidden></span><span id="request-summary" hidden></span><span id="request-status" hidden></span>
+    <p class="action-preview-form">Это копия для просмотра: форма не отправляет заявки.</p>
+    <form id="request-form" action="#request" method="get" onsubmit="alert('Это копия для просмотра. На сайте отеля заявка уйдёт в отдел продаж.');return false">
+      <input type="hidden" name="offer" id="request-offer" value="birthday">
+      <input type="hidden" name="request_id" value="">
+      <div class="action-trap" aria-hidden="true"><label>Компания<input name="company" tabindex="-1" autocomplete="off"></label></div>
+      <label>Ваше имя<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="25" required></label>
+      <label>Дата заезда<input name="check_in" type="date" required></label>
+      <label>Дата выезда<input name="check_out" type="date" required></label>
+      <label>Сколько гостей<input name="guests" type="number" min="1" max="999" inputmode="numeric" required></label>
+      <label class="action-field-wide">Комментарий<textarea name="comment" rows="3" maxlength="1430"></textarea></label>
+      <label class="action-consent action-field-wide"><input name="policy_read" type="checkbox" value="yes" required><span>Согласен на <a href="https://www.dubrava-samara.ru/privacy/" target="_blank" rel="noopener">обработку персональных данных</a> для ответа по заявке</span></label>
+      <div class="action-field-wide"><button class="action-primary" type="submit" disabled>Отправить заявку</button></div>
+      <p class="action-field-wide" id="action-request-status" role="status">Если форма недоступна, позвоните нам: 8 (846) 979-95-95.</p>
+      <noscript class="action-field-wide">Оставить заявку можно по телефону <a href="tel:+78469799595">8 (846) 979-95-95</a>.</noscript>
+    </form>
+  </dialog>
+</div>
     </div>
   </div>
 </section>
