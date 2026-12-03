@@ -14,7 +14,18 @@
   <style>
     .quiz-host { align-items: center; }
     .quiz-host-photo { max-width: 380px; justify-self: start; }
-    @media (max-width: 710px) { .quiz-host-photo { max-width: 320px; } }
+    /* Фото с вечеров ведущего: сетка блока программы, пара кадров в блоке ведущего и подписи. */
+    .quiz-program { margin-top: 24px; }
+    .quiz-figure img { border-radius: 14px; }
+    .quiz-figure figcaption { margin-top: 8px; font-size: .875rem; line-height: 1.45; color: var(--muted); }
+    .quiz-host-media { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
+    /* Строка из трёх фото вечеров ведущего под блоком ведущего. */
+    .quiz-gallery { margin-top: 28px; }
+    .quiz-gallery-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .quiz-gallery-row img { aspect-ratio: 1 / 1; object-fit: cover; }
+    .quiz-gallery-row img:first-child { object-position: center 0%; /* бокалы внизу кадра уходят за обрезку */ }
+    @media (max-width: 900px) { .quiz-host-media { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 710px) { .quiz-host-photo { max-width: 320px; } .quiz-gallery-row { gap: 8px; } }
   </style>
   <script src="../../f/site-menu.js" onerror="document.documentElement.classList.remove('menu-js')" defer></script>
   <script src="../../f/action-v1.js" defer></script>
@@ -183,18 +194,24 @@
   </div>
 </section>
 <section class="action-section" aria-labelledby="program-title">
-  <div class="wrap action-split">
-    <div>
+  <div class="wrap">
+    <div class="action-intro">
       <h2 id="program-title">Что будет на вечере</h2>
       <p>Игра идёт около четырёх часов.</p>
       <div class="action-buttons"><a class="action-secondary" href="#request">Записаться</a></div>
     </div>
-    <dl class="action-conditions">
-      <div><dt>Новогодняя кругосветка</dt><dd>Вопросы, забавные факты и необычные истории о Новом годе, Рождестве и традициях.</dd></div>
-      <div><dt>Угадай кино</dt><dd>Новогодние и рождественские фильмы по визуальным загадкам.</dd></div>
-      <div><dt>Угадай мелодию</dt><dd>Знакомые песни и новогодние хиты, которые хочется подпевать.</dd></div>
-      <div><dt>Задания на смекалку</dt><dd>Знать всё на свете не нужно: хватит находчивости и хорошего настроения.</dd></div>
-    </dl>
+    <div class="action-split quiz-program">
+      <dl class="action-conditions">
+        <div><dt>Новогодняя кругосветка</dt><dd>Вопросы, забавные факты и необычные истории о Новом годе, Рождестве и традициях.</dd></div>
+        <div><dt>Угадай кино</dt><dd>Новогодние и рождественские фильмы по визуальным загадкам.</dd></div>
+        <div><dt>Угадай мелодию</dt><dd>Знакомые песни и новогодние хиты, которые хочется подпевать.</dd></div>
+        <div><dt>Задания на смекалку</dt><dd>Знать всё на свете не нужно: хватит находчивости и хорошего настроения.</dd></div>
+      </dl>
+      <figure class="quiz-figure">
+        <img src="../../f/assets/action-v1/kviz-vopros-800.webp" srcset="../../f/assets/action-v1/kviz-vopros-800.webp 800w, ../../f/assets/action-v1/kviz-vopros-1280.webp 1280w" sizes="(max-width: 710px) calc(100vw - 32px), min(58vw, 680px)" width="1280" height="954" alt="Стас Новиков ведёт квиз, на экране вопрос с четырьмя вариантами ответа" loading="lazy" decoding="async">
+        <figcaption>Так выглядит вопрос на квизе Стаса Новикова</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 <section class="action-section action-tinted action-celebrate" aria-labelledby="host-title">
@@ -203,7 +220,23 @@
       <h2 id="host-title">Ведёт Стас Новиков</h2>
       <p>Игру ведёт Стас Новиков. Он расскажет правила и проведёт вас по всем раундам.</p>
     </div>
-    <img class="quiz-host-photo" src="../../f/assets/action-v1/kviz-vedushchiy-640.webp" srcset="../../f/assets/action-v1/kviz-vedushchiy-640.webp 640w, ../../f/assets/action-v1/kviz-vedushchiy-960.webp 960w" sizes="(max-width: 710px) min(calc(100vw - 32px), 320px), 380px" width="640" height="960" alt="Стас Новиков" loading="lazy" decoding="async">
+    <div class="quiz-host-media">
+      <img class="quiz-host-photo" src="../../f/assets/action-v1/kviz-vedushchiy-640.webp" srcset="../../f/assets/action-v1/kviz-vedushchiy-640.webp 640w, ../../f/assets/action-v1/kviz-vedushchiy-960.webp 960w" sizes="(max-width: 710px) min(calc(100vw - 32px), 320px), 380px" width="640" height="960" alt="Стас Новиков" loading="lazy" decoding="async">
+      <figure class="quiz-figure">
+        <img src="../../f/assets/action-v1/kviz-scena-800.webp" srcset="../../f/assets/action-v1/kviz-scena-800.webp 800w, ../../f/assets/action-v1/kviz-scena-1280.webp 1280w" sizes="(max-width: 710px) calc(100vw - 32px), (max-width: 900px) 58vw, min(38vw, 440px)" width="1280" height="854" alt="Стас Новиков с микрофоном на сцене вместе с участницами вечера" loading="lazy" decoding="async">
+        <figcaption>Стас Новиков на одном из своих вечеров</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="quiz-figure quiz-gallery">
+      <div class="quiz-gallery-row">
+        <img src="../../f/assets/action-v1/kviz-vecher-1-800.webp" width="800" height="1199" alt="Стас Новиков с микрофоном беседует с гостьей за столом" loading="lazy" decoding="async">
+        <img src="../../f/assets/action-v1/kviz-vecher-2-797.webp" width="797" height="797" alt="Стас Новиков ведёт вечер, гости за столами слушают" loading="lazy" decoding="async">
+        <img src="../../f/assets/action-v1/kviz-vecher-3-800.webp" width="800" height="800" alt="Гости за столами поднимают руки, чтобы ответить" loading="lazy" decoding="async">
+      </div>
+      <figcaption>Так проходят вечера Стаса Новикова. Снято не в «Дубраве»</figcaption>
+    </figure>
   </div>
 </section>
 <section class="action-section" aria-labelledby="terms-title">
