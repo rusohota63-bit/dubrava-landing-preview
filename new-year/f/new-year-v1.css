@@ -104,6 +104,10 @@
   scroll-margin-top: 80px;
 }
 
+.ny-page .ny-main a[href^="tel:"] {
+  white-space: nowrap;
+}
+
 /* ==================== ЭКРАН 1 · ОБЛОЖКА ==================== */
 
 .ny-page .ny-hero {
@@ -1516,15 +1520,12 @@
 
   .ny-page .ny-hero-media {
     position: relative;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 8 / 7;
     height: auto;
   }
 
   .ny-page .ny-hero-photo {
-    position: static;
-    width: 100%;
-    height: 100%;
-    object-position: center center;
+    object-position: center 70%;
   }
 
   .ny-page .ny-hero-copy {
