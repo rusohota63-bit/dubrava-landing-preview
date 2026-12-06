@@ -1,0 +1,72 @@
+.booking-search {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 18px 0 0;
+  padding: clamp(14px, 2.3vw, 28px);
+  border-radius: 8px;
+  background: var(--green, #4d6425);
+  color: #fff;
+}
+.booking-search__title { font-size: 20px; line-height: 1.15; }
+.booking-search__title strong, .booking-search__title span { display: block; }
+.booking-search__title span { margin-top: 4px; font-size: 14px; }
+.booking-search--ready .booking-search__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr) minmax(100px, .84fr);
+  align-items: start;
+  gap: 7px 12px;
+  min-width: 0;
+}
+.booking-search__controls > div { min-width: 0; }
+.booking-search label { display: block; margin-bottom: 5px; font-size: 14px; line-height: 19px; }
+.booking-search__controls input,
+.booking-search__controls select,
+.booking-search__controls button {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  border: 1px solid #fff;
+  border-radius: 5px;
+  padding: 0 9px;
+  color: #202819;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  color-scheme: light;
+}
+.booking-search__controls input[type=date]::-webkit-date-and-time-value { text-align: left; }
+.booking-search--ready .booking-search__controls button {
+  margin-top: 24px;
+}
+.booking-search__controls button {
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 2px 5px #20281940;
+}
+.booking-search__controls button:hover { background: #f0ede2; }
+.booking-search__controls :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.booking-search__hint { display: block; margin-top: 5px; font-size: 13px; line-height: 1.25; }
+#booking .booking-search-support {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 9px 20px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.booking-search-support a { text-decoration: underline; text-underline-offset: 3px; }
+.booking-search-support a[href^="tel:"] { white-space: nowrap; }
+@media (max-width: 900px) {
+  .booking-search { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .booking-search--ready .booking-search__controls { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .booking-search--ready .booking-search__controls button { margin-top: 1px; }
+}
