@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="f/site-header-v1.css?v=990d7d90f74b">
   <link rel="stylesheet" href="f/assets/winter-hero.css?v=634444fec46e">
   <link rel="stylesheet" href="f/action-v1.css?v=4bcad69c316c">
-  <link rel="stylesheet" href="f/new-year-v1.css?v=6">
+  <link rel="stylesheet" href="f/assets/action-v1/action-video-v2.css?v=d1665d67e1c0">
+  <link rel="stylesheet" href="f/new-year-v1.css?v=7">
   <script src="f/site-header-v1.js?v=980ffd0967a1" onerror="document.documentElement.classList.remove('menu-js')" defer></script>
   <script src="f/new-year-gallery.js?v=1" defer></script>
+  <script src="f/assets/action-v1/action-video-v2.js" defer></script>
   </head>
 <body>
 <header class="site-header">
@@ -46,35 +48,38 @@
 
   <!-- ЭКРАН 1 · ОБЛОЖКА -->
   <section id="hero" class="ny-hero" aria-labelledby="hero-title">
-    <picture class="ny-hero-media">
-      <source media="(max-width: 600px)" type="image/webp" srcset="f/assets/new-year/hero-800.webp" width="800" height="800">
-      <img class="ny-hero-photo" src="f/assets/new-year/hero-1600.webp" srcset="f/assets/new-year/hero-1600.webp 1600w" sizes="calc(100vw - 56px)" width="1600" height="900" alt="Новогодний паровоз в зимнем лесу с гирляндами и фонарями" fetchpriority="high" decoding="async">
-    </picture>
-    <div class="ny-hero-copy">
-      <div class="ny-hero-top">
-        <p class="ny-eyebrow">Новогодний экспресс · 31 декабря 2026</p>
-        <p class="ny-countdown" id="ny-countdown" aria-live="polite" hidden></p>
+    <div class="wrap ny-hero-layout">
+      <div class="ny-hero-media action-video-media" data-action-video>
+        <img class="ny-hero-photo" src="f/assets/action-v1/dubrava-blizhayshee-poezd-v2.webp" data-fallback-src="f/assets/new-year/hero-800.webp" onerror="this.onerror = null; this.src = this.dataset.fallbackSrc" width="720" height="720" alt="Новогодний паровоз в зимнем лесу с гирляндами и фонарями" fetchpriority="high" decoding="async">
+        <video class="action-video" autoplay muted loop playsinline preload="none" aria-hidden="true" data-src="f/assets/action-v1/dubrava-blizhayshee-poezd-v2.mp4"></video>
+        <button class="ny-hero-motion" type="button" aria-label="Приостановить видео с поездом" data-video-label="с поездом" hidden></button>
       </div>
-      <h1 id="hero-title">Новый год 2027 в «Дубраве» в Самаре</h1>
-      <p class="ny-hero-lead">Встречайте Новый год в дубовом лесу, не уезжая далеко: парк-отель находится в черте Самары. Два праздничных зала, сбор гостей в 22:30, программа до последнего гостя. Приезжайте на новогодний банкет или оставайтесь на две ночи до 2 января.</p>
-      <div class="ny-hero-actions">
-        <a class="action-primary кнопка--главная ny-hero-cta" href="#bilety">Выбрать билет</a>
-        <a class="ny-hero-phone" href="tel:+78469799595">8 (846) 979-95-95</a>
+      <div class="ny-hero-copy">
+        <div class="ny-hero-top">
+          <p class="ny-eyebrow">Новогодний экспресс · 31 декабря 2026</p>
+          <p class="ny-countdown" id="ny-countdown" aria-live="polite" hidden></p>
+        </div>
+        <h1 id="hero-title">Новый год 2027 в «Дубраве» в Самаре</h1>
+        <p class="ny-hero-lead">Встречайте Новый год в дубовом лесу, не уезжая далеко: парк-отель находится в черте Самары. Два праздничных зала, сбор гостей в 22:30, программа до последнего гостя. Приезжайте на новогодний банкет или оставайтесь на две ночи до 2 января.</p>
+        <div class="ny-hero-actions">
+          <a class="action-primary кнопка--главная ny-hero-cta" href="#bilety">Выбрать билет</a>
+          <a class="ny-hero-phone" href="tel:+78469799595">8 (846) 979-95-95</a>
+        </div>
       </div>
-    </div>
-    <div class="ny-hero-entries" aria-label="Быстрый выбор формата">
-      <a class="ny-entry" href="#bilety">
-        <strong>Банкет от 13&nbsp;000&nbsp;₽</strong>
-        <span>Два зала, 31 декабря</span>
-      </a>
-      <a class="ny-entry" href="#kottedzhi">
-        <strong>С проживанием от 35&nbsp;000&nbsp;₽ за гостя</strong>
-        <span>Гостиница, 31.12–2.01</span>
-      </a>
-      <a class="ny-entry ny-entry--accent" href="#comfort">
-        <strong>Коттедж «Комфорт» −20%</strong>
-        <span>64&nbsp;000&nbsp;₽ за 2 ночи (банкет отдельно)</span>
-      </a>
+      <div class="ny-hero-entries" aria-label="Быстрый выбор формата">
+        <a class="ny-entry" href="#bilety">
+          <strong>Банкет от 13&nbsp;000&nbsp;₽</strong>
+          <span>Два зала, 31 декабря</span>
+        </a>
+        <a class="ny-entry" href="#kottedzhi">
+          <strong>С проживанием от 35&nbsp;000&nbsp;₽ за гостя</strong>
+          <span>Гостиница, 31.12–2.01</span>
+        </a>
+        <a class="ny-entry ny-entry--accent" href="#comfort">
+          <strong>Коттедж «Комфорт» −20%</strong>
+          <span>64&nbsp;000&nbsp;₽ за 2 ночи (банкет отдельно)</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -96,21 +101,17 @@
               <strong class="ny-price-new ny-num">64&nbsp;000&nbsp;₽</strong>
             </div>
             <p class="ny-price-saving">За весь коттедж на две ночи · экономия <strong class="ny-num">16&nbsp;000&nbsp;₽</strong></p>
-            <div class="ny-comfort-per-person">
-              <div class="ny-per-person-box">
-                <span>Компания из 6 гостей</span>
-                <strong class="ny-num">10&nbsp;667&nbsp;₽ с человека</strong>
-              </div>
-              <div class="ny-per-person-box">
-                <span>Компания из 8 гостей</span>
-                <strong class="ny-num">8&nbsp;000&nbsp;₽ с человека</strong>
-                <span>4&nbsp;000&nbsp;₽ за ночь</span>
-              </div>
+            <div class="ny-per-person-box">
+              <span>Компания из 6 гостей</span>
+              <strong class="ny-num">10&nbsp;667&nbsp;₽ с человека</strong>
             </div>
             <p class="ny-comfort-note">Билеты на новогодний банкет оплачиваются отдельно.</p>
           </div>
 
-          <p class="ny-comfort-urgency">Коттеджи «Стандарт», «Комфорт Плюс» и «Люкс» на Новый год уже заняты. Наличие домов «Комфорт» и других вариантов размещения подскажет менеджер: <a href="tel:+78469799595">8 (846) 979-95-95</a>.</p>
+          <div class="ny-comfort-urgency">
+            <p>Коттеджи «Стандарт», «Комфорт Плюс» и «Люкс» на Новый год уже заняты.</p>
+            <p>Как разместиться большой компанией, подскажет менеджер: <a href="tel:+78469799595">8 (846) 979-95-95</a></p>
+          </div>
 
           <div class="ny-comfort-actions">
             <a class="action-primary кнопка--главная ny-comfort-cta" href="#request" data-ny-offer="cottage-comfort">Забронировать «Комфорт»</a>
@@ -127,10 +128,6 @@
             <div>
               <dt>Площадь 100&nbsp;м², два этажа</dt>
               <dd>Просторный дом для семьи или компании друзей.</dd>
-            </div>
-            <div>
-              <dt>До 8 гостей</dt>
-              <dd>6 основных спальных мест и 2 дополнительных.</dd>
             </div>
             <div>
               <dt>Своя отдельная терраса и мангальная зона</dt>
@@ -546,7 +543,7 @@
         <article class="ny-stay-card ny-stay-card--comfort" aria-labelledby="stay-comfort-heading">
           <h3 id="stay-comfort-heading">Коттедж «Комфорт» (до 8 гостей)</h3>
           <p class="ny-stay-price ny-num">64&nbsp;000&nbsp;₽ за весь дом на 2 ночи (−20% вместо 80&nbsp;000&nbsp;₽)</p>
-          <p>Скидка 20% действует при покупке билетов на банкет. Билеты на банкет оплачиваются отдельно. Двухэтажный дом 100&nbsp;м², 6 основных мест и 2 дополнительных, своя терраса и мангальная зона.</p>
+          <p>Скидка 20% действует при покупке билетов на банкет. Билеты на банкет оплачиваются отдельно. Двухэтажный дом 100&nbsp;м² со своей террасой и мангальной зоной.</p>
           <p>Коттеджи «Стандарт», «Комфорт Плюс» и «Люкс» на Новый год уже заняты. Наличие других домов подскажет менеджер: <a href="tel:+78469799595">8 (846) 979-95-95</a>.</p>
           <div class="action-buttons">
             <a class="action-secondary" href="#comfort">Подробнее об акции «Комфорт»</a>

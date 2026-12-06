@@ -1,0 +1,72 @@
+.action-video-media {
+  --action-video-position: 50% 43%;
+  overflow: hidden;
+}
+
+.action-card .action-video-media {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+
+.action-main.panorama .hero-media.action-video-media {
+  --action-video-position: 85% 55%;
+}
+
+.action-main.panorama .hero-media.action-video-media .hero-photo,
+.action-card .action-video-media img,
+.action-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--action-video-position);
+}
+
+.action-video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.action-video.is-playing {
+  opacity: 1;
+}
+
+[data-action-list="closest"] .action-card .action-video-media {
+  max-height: 370px;
+}
+
+[data-action-list="events"] .action-card .action-video-media {
+  max-height: 255px;
+}
+
+@media (max-width: 710px) {
+  [data-action-list="closest"] .action-card .action-video-media {
+    aspect-ratio: 1.55;
+  }
+
+  [data-action-list="events"] .action-card .action-video-media {
+    max-height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .action-main.panorama .hero-media.action-video-media {
+    --action-video-position: right 65%;
+  }
+
+  .action-main.panorama .hero-media.action-video-media :is(.hero-photo, .action-video) {
+    /* Show the tree in the right half of the desktop composition. */
+    left: auto;
+    width: 200%;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-video.is-playing {
+    opacity: 0;
+  }
+}
