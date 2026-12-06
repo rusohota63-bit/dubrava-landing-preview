@@ -563,6 +563,26 @@
 
 /* ==================== ЭКРАН 3 · БИЛЕТЫ ==================== */
 
+.ny-page .ny-tickets-figure {
+  max-width: 720px;
+  margin: 0 0 clamp(24px, 4vw, 40px);
+  border: 1px solid var(--ny-line);
+  border-radius: var(--ny-radius);
+  overflow: hidden;
+}
+
+.ny-page .ny-tickets-figure img,
+.ny-page .ny-route-figure img,
+.ny-page .ny-gallery-grid img {
+  width: 100%;
+  height: auto;
+}
+
+.ny-page .ny-tickets-figure figcaption {
+  padding: 10px 14px;
+  font-size: 0.875rem;
+}
+
 .ny-page .ny-tickets {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -796,19 +816,13 @@
 }
 
 .ny-page .ny-route-figure {
+  width: 100%;
   margin: 0;
   max-width: 420px;
   justify-self: end;
   border-radius: var(--ny-radius);
   overflow: hidden;
   border: 1px solid var(--ny-line);
-}
-
-.ny-page .ny-route-figure img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
 }
 
 .ny-page .ny-route-line {
@@ -903,6 +917,105 @@
   max-width: 64ch;
   font-size: 0.9375rem;
   line-height: 1.55;
+}
+
+.ny-page #foto {
+  border-bottom: 1px solid var(--ny-line);
+}
+
+.ny-page .ny-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ny-page .ny-gallery-grid a {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--ny-radius);
+  background: var(--ny-night);
+}
+
+.ny-page .ny-gallery-grid a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+
+.ny-page .ny-photo-view {
+  position: fixed;
+  inset: 0;
+  width: min(1600px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--ny-radius);
+  background: var(--ny-night);
+  color: #fff;
+}
+
+.ny-page .ny-photo-view::backdrop {
+  background: rgba(15, 24, 9, 0.9);
+}
+
+.ny-page .ny-photo-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+.ny-page .ny-photo-frame img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 100px);
+  object-fit: contain;
+  user-select: none;
+}
+
+.ny-page .ny-photo-frame img:not([src]) {
+  visibility: hidden;
+}
+
+.ny-page .ny-photo-status {
+  position: absolute;
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  background: var(--ny-night);
+}
+
+.ny-page .ny-photo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 6px 0;
+}
+
+.ny-page .ny-photo-view button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--ny-night);
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.ny-page .ny-photo-close {
+  position: absolute;
+  z-index: 1;
+  inset: 8px 8px auto auto;
 }
 
 /* ==================== ЭКРАН 5 · НОВОГОДНЕЕ МЕНЮ ==================== */
@@ -1448,8 +1561,7 @@
   }
 
   .ny-page .ny-route-figure {
-    justify-self: start;
-    max-width: 380px;
+    max-width: none;
   }
 
   /* Вертикальная линия маршрута на планшете и телефоне */
@@ -1480,6 +1592,23 @@
 }
 
 @media (max-width: 710px) {
+  .ny-page .ny-gallery-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 88%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .ny-page .ny-gallery-grid a {
+    scroll-snap-align: start;
+  }
+
+  .ny-page .ny-gallery-grid a:last-child {
+    scroll-snap-align: end;
+  }
+
   .ny-page .ny-menu-grid,
   .ny-page .ny-january-grid,
   .ny-page .ny-kids-rate-grid,
