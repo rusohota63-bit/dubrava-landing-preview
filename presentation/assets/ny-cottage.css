@@ -1,0 +1,85 @@
+#new-year.ny-season .ny-cottage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  overflow: hidden;
+  margin-bottom: 32px;
+  border: 1px solid color-mix(in srgb, var(--beige) 55%, var(--deep));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paper) 7%, var(--deep));
+  scroll-margin-top: 88px;
+}
+
+.ny-cottage-copy {
+  padding: clamp(22px, 3.1vw, 38px);
+}
+
+#new-year.ny-season .ny-cottage h3 {
+  min-height: 0;
+  font-size: clamp(27px, 3vw, 40px);
+}
+
+#new-year.ny-season .ny-cottage .ny-dates {
+  min-height: 0;
+  font-size: 14px;
+}
+
+.ny-cottage-prices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 18px;
+  margin: 24px 0 12px;
+}
+
+.ny-cottage-prices > div + div {
+  padding-left: 18px;
+  border-left: 1px solid var(--muted);
+}
+
+.ny-cottage-detail,
+.ny-cottage-note {
+  color: var(--beige);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#new-year.ny-season .ny-cottage-prices .ny-price {
+  margin: 0 0 6px;
+  font-size: clamp(25px, 3.1vw, 38px);
+}
+
+.ny-cottage-note {
+  margin-bottom: 20px;
+}
+
+.ny-cottage-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  #new-year.ny-season .ny-cottage {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 26px;
+  }
+
+  .ny-cottage-prices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ny-cottage-prices > div + div {
+    padding: 12px 0 0;
+    border-top: 1px solid var(--muted);
+    border-left: 0;
+  }
+
+  .ny-cottage .ny-main-action {
+    width: 100%;
+  }
+
+  .ny-cottage-photo {
+    height: auto;
+  }
+}
