@@ -1,0 +1,100 @@
+/* Ссылки отеля и документы */
+footer.foot-layout, footer.foot-layout#contact {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 24px max(4%, (100% - var(--content, 1320px)) / 2);
+  font-size: 14px;
+}
+.foot-layout .foot-links {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 0.8fr 1.1fr 1fr;
+  gap: 16px 28px;
+  border-bottom: 1px solid var(--line, #e3decf);
+  padding-bottom: 16px;
+}
+.foot-links > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.foot-layout .foot-links p {
+  margin: 0;
+  font-size: inherit;
+}
+.foot-layout .foot-links a {
+  font-size: inherit;
+  text-underline-offset: 3px;
+}
+.foot-layout > .analytics-settings {
+  grid-area: 2 / 1;
+  justify-self: start;
+  margin: 0;
+}
+
+/* Подпись */
+footer > p.site-credit {
+  margin: 0;
+  max-width: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #385326;
+}
+.foot-layout > p.site-credit {
+  grid-area: 2 / 2;
+  justify-self: end;
+}
+.nx-footer > p.site-credit {
+  margin-top: 8px;
+}
+footer > .site-credit a {
+  display: inline-block;
+  padding-block: 3px;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+footer > .site-credit a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+footer > .site-credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .foot-layout .foot-links {
+    grid-template-columns: 1fr 1fr;
+  }
+  .foot-links > div:first-child {
+    grid-column: 1 / -1;
+    flex-flow: row wrap;
+    gap: 10px 24px;
+    align-items: center;
+  }
+}
+@media (max-width: 710px) {
+  footer.foot-layout, footer.foot-layout#contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .foot-layout .foot-links {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .foot-links > div {
+    gap: 10px;
+  }
+  .foot-links > div:first-child p {
+    width: 100%;
+  }
+  .foot-layout > p.site-credit {
+    grid-area: 3 / 1;
+    justify-self: start;
+  }
+}
